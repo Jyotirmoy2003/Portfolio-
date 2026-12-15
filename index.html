@@ -2,774 +2,659 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jyotirmoy Mondal – Game Developer working with Unity and Unreal Engine on 2D, 3D, VR and AR projects."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jyotirmoy Mondal – Game Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Jyotirmoy Mondal: games, VR simulations and workplace projects."
+    />
     <title>Jyotirmoy Portfolio</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="mediaqueries.css" />
-    
+    <script>
+      // Apply saved or system theme before first paint to avoid a flash
+      (function () {
+        try {
+          // Default is always light; dark only if the visitor chose it
+          var theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <nav id="desktop-nav">
-      <div class="logo">Jyotirmoy</div>
-      <div>
-        <ul class="nav-links">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="logo" href="#profile">Jyotirmoy</a>
+
+        <ul class="nav-links" id="nav-menu">
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#workplaces">Workplace</a></li>
+          <li class="nav-contact-mobile"><a href="#contact">Contact</a></li>
         </ul>
-      </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Jyotirmoy</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/My/myProfile.png" alt="Jyotirmoy profile pic" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Jyotirmoy Mondal</h1>
-        <p class="section__text__p2">Game Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/My/JyotirmoyCV.pdf', '_blank')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://www.linkedin.com/in/jyotirmoy-mondal-0aab2b222/', '_blank'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/Jyotirmoy2003' , '_blank'  "
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/My/myprofile2.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>2+ years <br />Game Development</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>B.Tech in Computer Science<br/> and Engineering (CSE) – Graduated</p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              I am a passionate <b>Computer Science graduate from Guru Nanak Institute of Technology (GNIT)</b> 
-              with a strong focus on <b>game development</b>. 
-              Over the past years, I have gained extensive experience working with both the 
-              <b>Unity Engine</b> and <b>Unreal Engine</b>, 
-              allowing me to build engaging and interactive experiences in <b>2D, 3D, and VR/AR</b> environments.<br/>  
-              One of my <b>favorite aspects of game development</b> 
-              is the <b>process of programming, designing game mechanics, and crafting immersive levels</b>. 
-              I take great pride in transforming creative ideas into interactive experiences that captivate players. 
-              The perfect blend of creativity and technical problem-solving keeps me motivated to constantly learn and innovate.<br/>
 
+        <div class="nav-actions">
+          <a class="btn btn-color-1 nav-cta" href="#contact">Contact</a>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+          >
+            <span aria-hidden="true">☾</span>
+          </button>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Open menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Profile -->
+      <section id="profile" class="hero">
+        <div class="hero__pic">
+          <img
+            src="./assets/My/myProfile.webp"
+            alt="Portrait of Jyotirmoy Mondal"
+            width="520"
+            height="520"
+          />
+        </div>
+        <div class="hero__text">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1 class="title">Jyotirmoy Mondal</h1>
+          <p class="role">Game Developer</p>
+          <div class="btn-container">
+            <a
+              class="btn btn-color-2"
+              href="./assets/My/JyotirmoyCV.pdf"
+              download
+              >Download CV</a
+            >
+            <a class="btn btn-color-1" href="#contact">Contact Info</a>
+          </div>
+          <ul class="socials">
+            <li>
+              <a
+                href="https://www.linkedin.com/in/jyotirmoy-mondal-0aab2b222/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="./assets/linkedin.png" alt="LinkedIn profile" width="32" height="32" class="icon" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Jyotirmoy2003"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="./assets/github.png" alt="GitHub profile" width="32" height="32" class="icon" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="section">
+        <p class="eyebrow">Get To Know More</p>
+        <h2 class="title">About Me</h2>
+        <div class="about">
+          <div class="about__pic">
+            <img
+              src="./assets/My/myprofile2.webp"
+              alt="Jyotirmoy Mondal"
+              width="650"
+              height="700"
+              loading="lazy"
+            />
+          </div>
+          <div class="about__details">
+            <div class="info-cards">
+              <div class="info-card">
+                <img src="./assets/experience.png" alt="" width="32" height="32" class="icon" />
+                <h3>Experience</h3>
+                <p>2+ years<br />Game Development</p>
+              </div>
+              <div class="info-card">
+                <img src="./assets/education.png" alt="" width="32" height="32" class="icon" />
+                <h3>Education</h3>
+                <p>B.Tech in Computer Science<br />and Engineering (CSE) – Graduated</p>
+              </div>
+            </div>
+            <p class="about__text">
+              I am a passionate <strong>Computer Science graduate from Guru Nanak Institute of Technology (GNIT)</strong>
+              with a strong focus on <strong>game development</strong>.
+              Over the past years, I have gained extensive experience working with both the
+              <strong>Unity Engine</strong> and <strong>Unreal Engine</strong>,
+              allowing me to build engaging and interactive experiences in <strong>2D, 3D, and VR/AR</strong> environments.
+            </p>
+            <p class="about__text">
+              One of my <strong>favorite aspects of game development</strong>
+              is the <strong>process of programming, designing game mechanics, and crafting immersive levels</strong>.
+              I take great pride in transforming creative ideas into interactive experiences that captivate players.
+              The perfect blend of creativity and technical problem-solving keeps me motivated to constantly learn and innovate.
             </p>
           </div>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <!-- Skills -->
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
+        <a class="arrow-link" href="#experience" aria-label="Go to Experience">
+          <img src="./assets/arrow.png" alt="" width="32" height="32" class="arrow" />
+        </a>
+      </section>
 
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container-exp">
-            <h2 class="experience-sub-title">Programming</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C#</h3>
-                  <p>Advance</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C++</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Python</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <!-- Container 2 -->
-          <div class="details-container-exp">
-            <h2 class="experience-sub-title">Tool</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Unity</h3>
-                  <p>Advance</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Unreal Engine</h3>
-                  <p>Good</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git & Github</h3>
-                  <p>Good</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Blender</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>GIMP</h3>
-                  <p>Good</p>
-                </div>
-              </article>
-
-              
-            </div>
+      <!-- Experience -->
+      <section id="experience" class="section">
+        <p class="eyebrow">Explore My</p>
+        <h2 class="title">Experience</h2>
+        <div class="experience-grid">
+          <div class="card">
+            <h3 class="card__title">Programming</h3>
+            <ul class="skill-list">
+              <li class="skill">
+                <img src="./assets/checkmark.png" alt="" width="24" height="24" class="icon" />
+                <div><h4>C#</h4><p>Advanced</p></div>
+              </li>
+              <li class="skill">
+                <img src="./assets/checkmark.png" alt="" width="24" height="24" class="icon" />
+                <div><h4>C++</h4><p>Intermediate</p></div>
+              </li>
+              <li class="skill">
+                <img src="./assets/checkmark.png" alt="" width="24" height="24" class="icon" />
+                <div><h4>Python</h4><p>Basic</p></div>
+              </li>
+            </ul>
           </div>
 
-          <!-- Container 3 -->
-          <div class="details-container-exp">
-            <h2 class="experience-sub-title">ELDC</h2>
-            <div class="article-container">
-            <p >At ELDC, I worked as a Game Developer using both Unity and Unreal Engine, primarily creating VR training and simulation experiences. I handled projects independently as well as in collaboration with another developer. My responsibilities included developing VR multiplayer simulations integrated with AI-driven chat interactions, enabling realistic and adaptive communication experiences within the virtual environment.
-I collaborated closely with the 3D team for asset integration, optimized performance, and deployed final builds. Additionally, I worked on browser-based simulation modules depending on client requirements.</p>
-
-              
-            </div>
+          <div class="card">
+            <h3 class="card__title">Tools</h3>
+            <ul class="skill-list">
+              <li class="skill">
+                <img src="./assets/checkmark.png" alt="" width="24" height="24" class="icon" />
+                <div><h4>Unity</h4><p>Advanced</p></div>
+              </li>
+              <li class="skill">
+                <img src="./assets/checkmark.png" alt="" width="24" height="24" class="icon" />
+                <div><h4>Unreal Engine</h4><p>Good</p></div>
+              </li>
+              <li class="skill">
+                <img src="./assets/checkmark.png" alt="" width="24" height="24" class="icon" />
+                <div><h4>Git &amp; GitHub</h4><p>Good</p></div>
+              </li>
+              <li class="skill">
+                <img src="./assets/checkmark.png" alt="" width="24" height="24" class="icon" />
+                <div><h4>Blender</h4><p>Intermediate</p></div>
+              </li>
+              <li class="skill">
+                <img src="./assets/checkmark.png" alt="" width="24" height="24" class="icon" />
+                <div><h4>GIMP</h4><p>Good</p></div>
+              </li>
+            </ul>
           </div>
-          
-          
-        </div>
-      </div>
-      
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
 
-
-
-
-
-
-
-    
-    <!-- Project -->
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <!-- Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/my/LaptopTransparent.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">House Of Shadows</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://github.com/Jyotirmoy2003/House-OF-Shadows','_blank')"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://jyotirmoy.itch.io/house-of-shadows','_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <!-- Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ProjectBack_CallOfRealm.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Call Of Realms</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://github.com/Jyotirmoy2003/Call-Of-Realm-/tree/master','_blank')"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://jyotirmoy.itch.io/call-of-realms','_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <!-- Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/WeatherApp_Project.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Weather App</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://github.com/Jyotirmoy2003/Weather-App','_blank')"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://main--euphonious-froyo-048623.netlify.app/','_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <!-- Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/AstralWar.png"
-                alt="Project 4"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Astral Warzone</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://github.com/Jyotirmoy2003/Astral-Warzone','_blank')"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://jyotirmoy.itch.io/astral-war-zone','_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <!-- Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/Field_Frenzy.png"
-                alt="Project 5"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Field Frenzy</h2>
-            <div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://github.com/Jyotirmoy2003/MobileFarming','_blank')"
-            >
-              <span class="unavailable-text">Github</span>
-            </button>
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://play.google.com/store/apps/details?id=com.CuberGamingStudio.Field_Frenzy&pcampaignid=web_share', '_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
+          <div class="card card--wide">
+            <h3 class="card__title">ELDC</h3>
+            <p>
+              At ELDC, I worked as a Game Developer using both Unity and Unreal Engine, primarily creating VR training and
+              simulation experiences. I handled projects independently as well as in collaboration with another developer.
+              My responsibilities included developing VR multiplayer simulations integrated with AI-driven chat interactions,
+              enabling realistic and adaptive communication experiences within the virtual environment.
+            </p>
+            <p>
+              I collaborated closely with the 3D team for asset integration, optimized performance, and deployed final builds.
+              Additionally, I worked on browser-based simulation modules depending on client requirements.
+            </p>
           </div>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
+        <a class="arrow-link" href="#projects" aria-label="Go to Projects">
+          <img src="./assets/arrow.png" alt="" width="32" height="32" class="arrow" />
+        </a>
+      </section>
 
-    <!-- ELDC Project -->
-    <section id="projects">
-      <p class="section__text__p1">Workplace Projects</p>
-      <h1 class="title">ELDC</h1>
-      <!-- Medvr and ELDC Toggle -->
-      <!--<div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('','_blank')"
-            >
-              <span>Medvr</span>
-            </button>
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://medvr.education/solution/lower-extremity-pulses/', '_blank')"
-              >
-                Immerse Learn
-              </button>
-      </div> -->
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <p class="eyebrow">Browse My Recent</p>
+        <h2 class="title">Projects</h2>
+        <div class="project-grid">
 
+          <article class="card project-card">
+            <img class="project-img" src="./assets/My/MochiMail.webp" alt="Mochi Mail app icon" width="512" height="512" />
+            <span class="badge">Coming soon on Play Store</span>
+            <h3 class="project-title">Mochi Mail</h3>
+            <p class="project-desc">A cozy 2D physics puzzle game in closed testing, coming soon to Google Play. Stretch and release Mochi, a jelly-like mail carrier, to launch her across pastel levels, collect stars and deliver letters. Built in Unity 6 with C#.</p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>GitHub</button>
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Live Demo</button>
+              <button class="btn btn-color-1 project-btn" type="button" data-details="details-mochi">Details</button>
+            </div>
+          </article>
 
+          <article class="card project-card">
+            <img
+              class="project-img"
+              src="./assets/My/Field_Frenzy.webp"
+              alt="Field Frenzy screenshot"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <h3 class="project-title">Field Frenzy</h3>
+            <p class="project-desc">A hyper-casual mobile farming game on Google Play. Sow, water and harvest crops, sell them and unlock new land, with hired NPC workers, fishing and in-app purchases. Built in Unity 6 with C#.</p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>GitHub</button>
+              <a class="btn btn-color-2 project-btn" href="https://play.google.com/store/apps/details?id=com.CuberGamingStudio.Field_Frenzy&amp;pcampaignid=web_share" target="_blank" rel="noopener">Live Demo</a>
+              <button class="btn btn-color-1 project-btn" type="button" data-details="details-field-frenzy">Details</button>
+            </div>
+          </article>
 
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <!-- Air Ambulance Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/my/ELDC/AirAmbulance.Still007.jpg"
-                alt="Air Ambulance"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Air Ambulance: Critical Response</h2>
+          <article class="card project-card">
+            <img class="project-img" src="./assets/My/ClearMyPath.webp" alt="Clear My Path screenshot" width="900" height="900" loading="lazy" />
+            <h3 class="project-title">Clear My Path</h3>
+            <p class="project-desc">A 3D multiplayer co-op game made for couples. Two players help each other complete each level, and compete on a leaderboard for completion time.</p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://www.meta.com/experiences/app/9340853685926055/?utm_source=oculus&utm_medium=share','_blank')"
-              >
-                Meta
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://medvr.education/solution/air-ambulance-critical-response/','_blank')"
-              >
-                Live Demo
-              </button>
+              <button class="btn btn-color-2 project-btn" type="button" disabled>GitHub</button>
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Live Demo</button>
+              <button class="btn btn-color-1 project-btn" type="button" data-details="details-clear-my-path">Details</button>
             </div>
-          </div>
-          <!--Punch Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/Punch-thumb.jpg"
-                alt="Punch Biopsy"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Punch Biopsy</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn disabled"
-                onclick="window.open('','_blank')"
-              >
-                <span class="unavailable-text">Meta</span>
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://medvr.education/solution/punch-biopsy/','_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <!-- PT Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/PT.jpg"
-                alt="Goniometry – Physical Therapy"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Goniometry – Physical Therapy</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn disabled"
-                onclick="window.open('','_blank')"
-              >
-                Meta
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://medvr.education/solution/goniometry-physical-therapy/','_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <!-- Mascusekel Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/SpineAssessment.jpg"
-                alt="Spine and Neck Assessment"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Spine and Neck Assessment</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn disabled"
-                onclick="window.open('','_blank')"
-              >
-                Meta
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://medvr.education/solution/spine-and-neck-assessment/','_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <!-- IV push Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/IV-push-thumb.jpg"
-                alt="IV Push Medication"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">IV Push Medication</h2>
-            <div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn disabled"
-              onclick="window.open('','_blank')"
-            >
-              <span class="unavailable-text">Meta</span>
-            </button>
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://medvr.education/solution/iv-push-of-medication/', '_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <!-- MedvrTutorial Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/MedvrTutorial.jpg"
-                alt="MedVR Tutorial"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">MedVR Tutorial</h2>
-            <div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://www.meta.com/experiences/8120448074731767/','_blank')"
-            >
-              Meta
-            </button>
-              <button
-              class="btn btn-color-2 project-btn disabled"
-              onclick="window.open('', '_blank')"
-              >
-                <span class="unavailable-text">Live Demo</span>
-              </button>
-            </div>
-          </div>
+          </article>
 
-          <!-- Abdominal Assesment Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/Abdominal-assessment-thumbnail.png"
-                alt="Abdominal Assessment"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Abdominal Assessment</h2>
+          <article class="card project-card">
+            <img
+              class="project-img"
+              src="./assets/My/AstralWar.webp"
+              alt="Astral Warzone artwork"
+              width="512"
+              height="512"
+              loading="lazy"
+            />
+            <h3 class="project-title">Astral Warzone</h3>
+            <p class="project-desc">A multiplayer team deathmatch-style shooter. Players earn kills until a kill target or the time limit ends the match.</p>
             <div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn disabled"
-              onclick="window.open('','_blank')"
-            >
-              <span class="unavailable-text">Meta</span>
-            </button>
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://medvr.education/solution/abdominal-assessment/', '_blank')"
-              >
-                Live Demo
-              </button>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Jyotirmoy2003/Astral-Warzone" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-color-2 project-btn" href="https://jyotirmoy.itch.io/astral-war-zone" target="_blank" rel="noopener">Live Demo</a>
+                          <button class="btn btn-color-1 project-btn" type="button" data-details="details-astral-warzone">Details</button>
             </div>
-          </div>
+          </article>
 
-          <!-- Nasal Airway Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/Nasal-airway-thumb.jpg"
-                alt="Nasal Airways"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Nasal Airways</h2>
+          <article class="card project-card">
+            <img
+              class="project-img"
+              src="./assets/My/ProjectBack_CallOfRealm.webp"
+              alt="Call Of Realms artwork"
+              width="600"
+              height="600"
+              loading="lazy"
+            />
+            <h3 class="project-title">Call Of Realms</h3>
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn disabled"
-              onclick="window.open('','_blank')"
-            >
-              <span class="unavailable-text">Meta</span>
-            </button>
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://medvr.education/solution/nasal-airways-insertion/', '_blank')"
-              >
-                Live Demo
-              </button>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Jyotirmoy2003/Call-Of-Realm-/tree/master" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-color-2 project-btn" href="https://jyotirmoy.itch.io/call-of-realms" target="_blank" rel="noopener">Live Demo</a>
             </div>
-          </div>
+          </article>
 
-          <!-- Apical Pulse Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/Apical-Thumb.jpg"
-                alt="Apical Pulse Assessment"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Apical Pulse Assessment</h2>
+          <article class="card project-card">
+            <img
+              class="project-img"
+              src="./assets/My/LaptopTransparent.webp"
+              alt="House Of Shadows gameplay"
+              width="600"
+              height="600"
+              loading="lazy"
+            />
+            <h3 class="project-title">House Of Shadows</h3>
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn disabled"
-              onclick="window.open('','_blank')"
-            >
-              <span class="unavailable-text">Meta</span>
-            </button>
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://medvr.education/solution/apical-pulse/', '_blank')"
-              >
-                Live Demo
-              </button>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Jyotirmoy2003/House-OF-Shadows" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-color-2 project-btn" href="https://jyotirmoy.itch.io/house-of-shadows" target="_blank" rel="noopener">Live Demo</a>
             </div>
-          </div>
+          </article>
 
-           <!-- Radial Pulse Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/Radial-thumb.jpg"
-                alt="Radial Pulse"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Radial Pulse</h2>
+          <article class="card project-card">
+            <img
+              class="project-img"
+              src="./assets/My/WeatherApp_Project.webp"
+              alt="Weather App screenshot"
+              width="800"
+              height="800"
+              loading="lazy"
+            />
+            <h3 class="project-title">Weather App</h3>
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn disabled"
-              onclick="window.open('','_blank')"
-            >
-              <span class="unavailable-text">Meta</span>
-            </button>
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://medvr.education/solution/radial-pulse/', '_blank')"
-              >
-                Live Demo
-              </button>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Jyotirmoy2003/Weather-App" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-color-2 project-btn" href="https://main--euphonious-froyo-048623.netlify.app/" target="_blank" rel="noopener">Live Demo</a>
             </div>
-          </div>
+          </article>
+        </div>
+        <a class="arrow-link" href="#workplaces" aria-label="Go to Workplace Projects">
+          <img src="./assets/arrow.png" alt="" width="32" height="32" class="arrow" />
+        </a>
+      </section>
 
-          <!-- Radial Pulse Project -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/My/ELDC/lower_Thumb.jpg"
-                alt="Lower Extremity Pulses"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Lower Extremity Pulses</h2>
-            <div class="btn-container">
-              <button
-              class="btn btn-color-2 project-btn disabled"
-              onclick="window.open('','_blank')"
-            >
-              <span class="unavailable-text">Meta</span>
-            </button>
-              <button
-              class="btn btn-color-2 project-btn"
-              onclick="window.open('https://medvr.education/solution/lower-extremity-pulses/', '_blank')"
-              >
-                Live Demo
-              </button>
-            </div>
+      <!-- Workplace Projects: list of workplaces -->
+      <section id="workplaces" class="section">
+        <p class="eyebrow">Where I Have Worked</p>
+        <h2 class="title">Workplace Projects</h2>
+        <div class="workplace-grid">
+          <a class="card workplace-card" href="#eldc">
+            <h3 class="workplace-card__name">ELDC</h3>
+            <p class="workplace-card__role">Game Developer</p>
+            <p class="workplace-card__desc">VR training and simulation experiences built with Unity and Unreal Engine.</p>
+            <span class="workplace-card__cta">View projects &rarr;</span>
+          </a>
+          <div class="card workplace-card--static">
+            <h3 class="workplace-card__name">Black Coffer</h3>
+            <p class="workplace-card__role">Software Engineer</p>
+            <p class="workplace-card__desc">Worked on backend systems and a multiplayer training project, a simulation for Android and iOS.</p>
+            <a class="workplace-card__cta" href="#contact">Get in touch &rarr;</a>
           </div>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
+        <a class="arrow-link" href="#eldc" aria-label="Go to ELDC projects">
+          <img src="./assets/arrow.png" alt="" width="32" height="32" class="arrow" />
+        </a>
+      </section>
 
+      <!-- ELDC: projects of one workplace -->
+      <section id="eldc" class="section">
+        <a class="back-link" href="#workplaces">&larr; All workplaces</a>
+        <p class="eyebrow">Workplace</p>
+        <h2 class="title">ELDC</h2>
+        <div class="project-grid">
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/AirAmbulance.Still007.webp" alt="Air Ambulance: Critical Response screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">Air Ambulance: Critical Response</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <a class="btn btn-color-2 project-btn" href="https://www.meta.com/experiences/app/9340853685926055/?utm_source=oculus&amp;utm_medium=share" target="_blank" rel="noopener">Meta</a>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/air-ambulance-critical-response/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
 
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/Punch-thumb.webp" alt="Punch Biopsy screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">Punch Biopsy</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/punch-biopsy/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
 
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/PT.webp" alt="Goniometry physical therapy screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">Goniometry – Physical Therapy</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/goniometry-physical-therapy/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
 
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/SpineAssessment.webp" alt="Spine and neck assessment screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">Spine and Neck Assessment</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/spine-and-neck-assessment/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
 
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/IV-push-thumb.webp" alt="IV push medication screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">IV Push Medication</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/iv-push-of-medication/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
 
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/MedvrTutorial.webp" alt="MedVR tutorial screenshot" width="230" height="69" loading="lazy" />
+            <h3 class="project-title">MedVR Tutorial</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <a class="btn btn-color-2 project-btn" href="https://www.meta.com/experiences/8120448074731767/" target="_blank" rel="noopener">Meta</a>
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Live Demo</button>
+            </div>
+          </article>
 
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/Abdominal-assessment-thumbnail.webp" alt="Abdominal assessment screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">Abdominal Assessment</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/abdominal-assessment/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
 
-    <!-- Contact -->
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:jyotiff59@gmail.com">jyotiff59@gmail.com</a></p>
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/Nasal-airway-thumb.webp" alt="Nasal airways screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">Nasal Airways</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/nasal-airways-insertion/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/Apical-Thumb.webp" alt="Apical pulse assessment screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">Apical Pulse Assessment</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/apical-pulse/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/Radial-thumb.webp" alt="Radial pulse screenshot" width="500" height="281" loading="lazy" />
+            <h3 class="project-title">Radial Pulse</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/radial-pulse/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <img class="project-img project-img--cover" src="./assets/My/ELDC/lower_Thumb.webp" alt="Lower extremity pulses screenshot" width="340" height="190" loading="lazy" />
+            <h3 class="project-title">Lower Extremity Pulses</h3>
+            <p class="project-desc"></p>
+            <div class="btn-container">
+              <button class="btn btn-color-2 project-btn" type="button" disabled>Meta</button>
+              <a class="btn btn-color-2 project-btn" href="https://medvr.education/solution/lower-extremity-pulses/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
         </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/jyotirmoy-mondal-0aab2b222/">LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
-    <!-- Footer -->
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
+        <a class="arrow-link" href="#contact" aria-label="Go to Contact">
+          <img src="./assets/arrow.png" alt="" width="32" height="32" class="arrow" />
+        </a>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section section--contact">
+        <p class="eyebrow">Get in Touch</p>
+        <h2 class="title">Contact Me</h2>
+        <ul class="contact-list">
+          <li class="contact-item">
+            <img src="./assets/email.png" alt="" width="40" height="40" class="icon" />
+            <a href="mailto:jyotiff59@gmail.com">jyotiff59@gmail.com</a>
+          </li>
+          <li class="contact-item">
+            <img src="./assets/linkedin.png" alt="" width="32" height="32" class="icon" />
+            <a href="https://www.linkedin.com/in/jyotirmoy-mondal-0aab2b222/" target="_blank" rel="noopener">LinkedIn</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#workplaces">Workplace</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </nav>
-      <p>Copyright &#169; 2023 Jyotirmoy Mondal. All Rights Reserved.</p>
+      <p>&copy; <span id="year">2026</span> Jyotirmoy Mondal. All rights reserved.</p>
     </footer>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
-    <script src="script.js"></script>
-    
+
+
+    <!-- Project details popup -->
+    <div class="modal" id="project-modal" data-lenis-prevent hidden>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal__close" type="button" aria-label="Close details">&times;</button>
+        <div class="modal__body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <template id="details-mochi">
+      <h2 id="modal-title" class="modal__title">Mochi Mail</h2>
+      <p class="modal__meta">2D physics puzzle game · Unity 6 (URP), C# · Android and WebGL · Closed testing, coming soon to Google Play</p>
+      <h3>About</h3>
+      <p>Mochi is a soft, jelly-like mail carrier. Players drag to stretch her and release to launch her across a pastel world, collecting stars and delivering letters to houses. Every level is a small physics puzzle built around a different mechanic.</p>
+      <h3>Gameplay features</h3>
+      <ul>
+        <li>Slingshot launch with stretch-and-release controls, a live trajectory preview and drag-from-anywhere input</li>
+        <li>Surface types: sticky honey blocks (attach and relaunch), trampolines, conveyor belts that carry the player, and hazards</li>
+        <li>Moving obstacles: spinning saws, swinging maces, and a reusable patrol-path system (ping-pong and loop routes with pauses)</li>
+        <li>Breakable crates that shatter into flying, fading pieces</li>
+        <li>Mail delivery cutscenes with camera zoom, letter-into-mailbox animation and effects</li>
+        <li>3 collectible stars per level, best results saved across runs</li>
+        <li>10 levels on a scrolling level map with locked and unlocked nodes and unlock animations</li>
+      </ul>
+      <h3>Game feel</h3>
+      <ul>
+        <li>Expressive character: squash and stretch, a jelly-wobble spring, spin, and six facial expressions with matching voice sounds</li>
+        <li>Grass and flowers sway in the wind and bend around the player (custom shader)</li>
+        <li>Cinemachine follow camera clamped to level bounds, multi-layer parallax background</li>
+        <li>Haptic feedback, a "ready to launch" cue, and a first-time tutorial hint</li>
+      </ul>
+      <h3>Systems and tech</h3>
+      <ul>
+        <li>Rewarded ads behind a provider interface (Unity Ads / LevelPlay): continue after failing, skip ahead to checkpoints, or unlock the next level</li>
+        <li>Audio manager with mixer groups, music crossfades, ducking jingles and distance-based hazard sound; music and sound effects generated by code</li>
+        <li>Settings and pause menu (volume, mute, vibration, restart, reset progress), Android back-button handling</li>
+        <li>Data-driven setup with ScriptableObjects (level catalog, camera and audio config)</li>
+        <li>Custom editor tools: level builders, level catalog sync, one-click Play Store release build (signed AAB)</li>
+        <li>Builds for Android (IL2CPP, ARM64) and WebGL with a custom web template</li>
+      </ul>
+    </template>
+
+    <template id="details-field-frenzy">
+      <h2 id="modal-title" class="modal__title">Field Frenzy</h2>
+      <p class="modal__meta">Hyper-casual mobile farming game · Unity 6, C# · Google Play</p>
+      <h3>About</h3>
+      <p>Field Frenzy is a hyper-casual mobile farming game. Players sow, water and harvest crops, sell the produce, and use the coins to unlock new land. Hired NPC workers farm alongside the player. The game has a full live-economy stack: inventory, in-app purchases, rewarded ads, daily rewards and cloud-backed item sharing.</p>
+      <h3>Core systems</h3>
+      <ul>
+        <li>Inventory system: harvested crops go into a typed inventory with add, remove and sell logic, saved to JSON. Items also flow to a barn inventory that workers fill.</li>
+        <li>In-app purchases: gem packs (100, 250, 1000 and 2000 gems) bought through Unity IAP 5.3. Coins are bought with gems.</li>
+        <li>Rewarded ads: Unity Ads 4.17 powers rewarded placements in the shop, such as watching an ad for coins or gems.</li>
+        <li>Daily login rewards: a day-by-day reward calendar that tracks the streak and the last login date.</li>
+        <li>Firebase item sharing: players convert items into a share code stored in Firebase. The bank keeps the last five codes for copy and reuse.</li>
+        <li>Currency system: coins and gems are managed in one place and saved, and every change goes through a single credit and debit path.</li>
+      </ul>
+      <h3>Crop and world systems</h3>
+      <ul>
+        <li>Crop state machine: each field moves through empty, sown, watered and harvested. Seeds and water are physical particles that sow and water nearby tiles. Neighbouring fields can merge.</li>
+        <li>Autonomous workers: NavMesh-driven NPCs with their own state machine (assign field, sow, water, harvest, carry to barn). Workers level up, and their capacity and cost scale with each level.</li>
+        <li>Map expansion: a 20×20 grid of purchasable chunks. Unlocking a chunk updates neighbouring walls and locked-area visibility.</li>
+        <li>Fishing minigame: rope and hook mechanics with a fish AI state machine.</li>
+        <li>Horse mode: a purchasable mount that changes movement speed and animation.</li>
+      </ul>
+      <h3>Architecture</h3>
+      <ul>
+        <li>Event-driven design using ScriptableObject event channels and listeners.</li>
+        <li>Singleton managers for global systems.</li>
+        <li>A reusable feedback system (camera shake, tweens, post-processing) built on ScriptableObjects.</li>
+        <li>Custom JSON save system with per-platform save paths.</li>
+        <li>Interaction contracts (IInteractable, IShakeable) so new props plug in without changing player code.</li>
+      </ul>
+    </template>
+
+    <template id="details-clear-my-path">
+      <h2 id="modal-title" class="modal__title">Clear My Path</h2>
+      <p class="modal__meta">3D multiplayer co-op game · Photon multiplayer, Firebase leaderboard · Built in 2 days, without AI tools</p>
+      <h3>About</h3>
+      <p>Clear My Path is a 3D multiplayer co-op game made for couples. Two players help each other complete each level, working together to reach the goal.</p>
+      <h3>Gameplay features</h3>
+      <ul>
+        <li>Two-player co-op: each player relies on the other to get through every level</li>
+        <li>Level completion time is recorded for each run</li>
+        <li>Leaderboard: players publish their completion time and see the scores of other players</li>
+      </ul>
+      <h3>Systems and tech</h3>
+      <ul>
+        <li>Photon multiplayer for connecting the two players</li>
+        <li>Firebase backend for storing and showing the leaderboard</li>
+      </ul>
+      <h3>Development</h3>
+      <ul>
+        <li>Built in about 2 days</li>
+        <li>Developed without any AI tools in the process</li>
+      </ul>
+    </template>
+
+    <template id="details-astral-warzone">
+      <h2 id="modal-title" class="modal__title">Astral Warzone</h2>
+      <p class="modal__meta">Multiplayer shooter · Team deathmatch · Multiple maps and character skins</p>
+      <div class="modal__gallery">
+        <img src="./assets/My/AstralWar/1.png" alt="Astral Warzone in-game HUD with kill and death counter" width="347" height="195" loading="lazy" />
+        <img src="./assets/My/AstralWar/2.png" alt="Astral Warzone arena map" width="347" height="195" loading="lazy" />
+        <img src="./assets/My/AstralWar/3.png" alt="Astral Warzone weapon view" width="347" height="195" loading="lazy" />
+        <img src="./assets/My/AstralWar/4.png" alt="Astral Warzone lobby with kill target and match length settings" width="347" height="195" loading="lazy" />
+      </div>
+      <h3>About</h3>
+      <p>Astral Warzone is a multiplayer team deathmatch-style shooter. Players shoot each other to earn kills, and the match ends when a kill target is reached or the time runs out.</p>
+      <h3>Gameplay features</h3>
+      <ul>
+        <li>Shooting combat with multiple aim options and healing</li>
+        <li>Respawn system and power-ups during the match</li>
+        <li>Multiple maps and multiple character skins</li>
+        <li>Kill log showing who eliminated which player, plus the direction of each shot</li>
+      </ul>
+      <h3>Match and lobby</h3>
+      <ul>
+        <li>Choose the map, the number of kills needed to win the round, and how long the match lasts</li>
+        <li>Leaderboard showing the top player</li>
+        <li>Auto-replay: if you stay in the room, the next match starts automatically after each one ends</li>
+      </ul>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js" defer></script>
+    <script src="script.js" defer></script>
   </body>
 </html>
